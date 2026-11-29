@@ -8,20 +8,16 @@
 
   <!-- ===================================================================== -->
   <!-- META TAG PREVIEW WHATSAPP (GAMBAR BROSUR MUNCUL DI ATAS LINK WA)      -->
-  <!-- PENTING UNTUK WHATSAPP:                                               -->
-  <!-- 1. Ukuran file gambar brosur WAJIB di bawah 300 KB (format .jpg)      -->
-  <!-- 2. Upload file brosur.jpg ke repo GitHub yang sama dengan index.html  -->
-  <!-- 3. Ganti URL di bawah ini dengan link GitHub Pages Anda               -->
-  <!--    Contoh: https://username.github.io/psb-2027/brosur.jpg             -->
+  <!-- Pastikan file "brosur.jpg" (< 300 KB, format JPG) ada di repo psb2027 -->
   <!-- ===================================================================== -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="id_ID">
   <meta property="og:site_name" content="PSB 2027/2028 ITQU Seruway">
-  <meta property="og:url" content="https://USERNAME.github.io/NAMA-REPO/">
+  <meta property="og:url" content="https://edataqu.github.io/psb2027/">
   <meta property="og:title" content="BROSUR PENDAFTARAN PSB 2027/2028 | ITQU Seruway">
   <meta property="og:description" content="Pendaftaran Santri Baru TKITQU, SDITQU, SMPITQu, & SMA Mantap IT Qu Seruway 2027/2028. Tersedia Beasiswa Yatim & Dhuafa. Klik untuk daftar online!">
-  <meta property="og:image" itemprop="image" content="https://i.ibb.co.com/RTnPqWWC/Chat-GPT-Image-Mar-23-2026-05-21-33-PM.png">
-  <meta property="og:image:secure_url" content="https://i.ibb.co.com/RTnPqWWC/Chat-GPT-Image-Mar-23-2026-05-21-33-PM.png">
+  <meta property="og:image" itemprop="image" content="https://edataqu.github.io/psb2027/brosur.jpg">
+  <meta property="og:image:secure_url" content="https://edataqu.github.io/psb2027/brosur.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -31,10 +27,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="BROSUR PENDAFTARAN PSB 2027/2028 | ITQU Seruway">
   <meta name="twitter:description" content="Pendaftaran Santri Baru TKITQU, SDITQU, SMPITQu, & SMA Mantap IT Qu Seruway 2027/2028. Klik untuk daftar online!">
-  <meta name="twitter:image" content="https://i.ibb.co.com/RTnPqWWC/Chat-GPT-Image-Mar-23-2026-05-21-33-PM.png">
+  <meta name="twitter:image" content="https://edataqu.github.io/psb2027/brosur.jpg">
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="https://iili.io/fFA80TF.md.png">
+  <!-- Favicon (akan diperbarui otomatis dari database jika ada) -->
+  <link id="dynamicFavicon" rel="icon" type="image/jpeg" href="https://edataqu.github.io/psb2027/brosur.jpg">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -118,6 +114,17 @@
 <body class="antialiased selection:bg-amber-300 selection:text-emerald-950">
 
   <!-- ===================================================================== -->
+  <!-- LAYAR LOADING AWAL (MEMUAT DATABASE & FOTO TERBARU SEBELUM TAMPIL)    -->
+  <!-- ===================================================================== -->
+  <div id="initialLoader" class="fixed inset-0 z-[200] bg-emerald-950 flex flex-col items-center justify-center p-6 text-center transition-opacity duration-300">
+    <div class="bg-white/10 border border-amber-400/30 backdrop-blur-md rounded-3xl p-8 max-w-xs w-full flex flex-col items-center shadow-2xl">
+      <div class="w-14 h-14 border-4 border-emerald-700 border-t-amber-400 rounded-full animate-spin mb-5"></div>
+      <h2 class="text-amber-300 font-extrabold text-base sm:text-lg tracking-tight">PSB 2027/2028 ITQU</h2>
+      <p id="initialLoaderText" class="text-emerald-100 text-xs sm:text-sm font-medium mt-1.5">Memuat database &amp; brosur terbaru...</p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- TOAST NOTIFIKASI                                                      -->
   <!-- ===================================================================== -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[150] hidden bg-emerald-950 text-amber-300 px-5 py-3 rounded-full text-sm font-bold shadow-2xl border border-amber-400/40 whitespace-nowrap">
@@ -166,8 +173,8 @@
 
       <!-- Isi Gambar Brosur -->
       <div class="p-3 sm:p-4 bg-slate-100 overflow-y-auto flex-1 flex flex-col items-center justify-center">
-        <a id="popupBrosurLink" href="https://i.ibb.co.com/RTnPqWWC/Chat-GPT-Image-Mar-23-2026-05-21-33-PM.png" target="_blank" rel="noopener noreferrer" class="block w-full">
-          <img data-foto="brosur" src="https://i.ibb.co.com/RTnPqWWC/Chat-GPT-Image-Mar-23-2026-05-21-33-PM.png"
+        <a id="popupBrosurLink" href="#" target="_blank" rel="noopener noreferrer" class="block w-full">
+          <img data-foto="brosur" src="https://placehold.co/800x1000/065f46/facc15?text=Memuat+Brosur+PSB+2027/2028"
             onerror="this.src='https://placehold.co/800x1000/065f46/facc15?text=Brosur+PSB+2027/2028'"
             alt="Brosur Pendaftaran PSB 2027/2028"
             class="w-full max-h-[58vh] object-contain rounded-2xl shadow-md bg-white mx-auto">
@@ -470,7 +477,7 @@
     <nav class="bg-emerald-900/95 backdrop-blur-md text-white">
       <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="scrollToId('beranda')">
-          <img data-foto="logo" src="https://iili.io/fFA80TF.md.png"
+          <img data-foto="logo" src="https://placehold.co/80x80/065f46/facc15?text=ITQU"
             onerror="this.src='https://placehold.co/80x80/065f46/facc15?text=ITQU'"
             alt="Logo" class="h-10 w-10 object-contain bg-white rounded-full p-1 shrink-0">
           <div class="min-w-0">
@@ -516,7 +523,7 @@
   <section id="beranda" class="hero-bg text-white py-12 sm:py-16 px-4">
     <div class="max-w-4xl mx-auto text-center">
       <div class="inline-flex items-center justify-center bg-white p-2.5 rounded-full shadow-lg border-4 border-amber-400 mb-5">
-        <img data-foto="logo" src="https://iili.io/fFA80TF.md.png"
+        <img data-foto="logo" src="https://placehold.co/100x100/065f46/facc15?text=ITQU"
           onerror="this.src='https://placehold.co/100x100/065f46/facc15?text=ITQU'"
           alt="Logo Yayasan" class="w-16 h-16 object-contain">
       </div>
@@ -601,8 +608,8 @@
       <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-950">Brosur Resmi PSB 2027/2028</h2>
       <p class="text-sm text-slate-500 mt-1">Ketuk gambar untuk memperbesar brosur</p>
     </div>
-    <a id="brosurLink" href="https://i.ibb.co.com/RTnPqWWC/Chat-GPT-Image-Mar-23-2026-05-21-33-PM.png" target="_blank" rel="noopener noreferrer" class="block card-clean p-2.5 rounded-3xl hover:shadow-xl transition">
-      <img data-foto="brosur" src="https://i.ibb.co.com/RTnPqWWC/Chat-GPT-Image-Mar-23-2026-05-21-33-PM.png"
+    <a id="brosurLink" href="#" target="_blank" rel="noopener noreferrer" class="block card-clean p-2.5 rounded-3xl hover:shadow-xl transition">
+      <img data-foto="brosur" src="https://placehold.co/800x1000/065f46/facc15?text=Memuat+Brosur+PSB+2027/2028"
         onerror="this.src='https://placehold.co/800x1000/065f46/facc15?text=Brosur+PSB+2027/2028'"
         alt="Brosur Pendaftaran PSB 2027/2028" class="w-full h-auto rounded-2xl">
     </a>
@@ -643,25 +650,25 @@
 
         <div class="grid grid-cols-2 gap-3">
           <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 h-36 sm:h-40">
-            <img data-foto="kegiatan_tahsin" src="https://i.ibb.co.com/1gpgJVS/Chat-GPT-Image-Mar-26-2026-11-34-29-PM.png"
+            <img data-foto="kegiatan_tahsin" src="https://placehold.co/400x300/065f46/ffffff?text=Tahsinul+Quran"
               onerror="this.src='https://placehold.co/400x300/065f46/ffffff?text=Tahsinul+Quran'"
               alt="Tahsinul Quran" class="w-full h-full object-cover">
             <div data-caption="kegiatan_tahsin" class="absolute bottom-0 inset-x-0 bg-emerald-950/85 py-1.5 px-2 text-xs text-white font-bold text-center">Tahsinul Quran</div>
           </div>
           <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 h-36 sm:h-40">
-            <img data-foto="kegiatan_dhuha" src="https://i.ibb.co.com/sd1Fjy8s/IMG-20230127-074030.jpg"
+            <img data-foto="kegiatan_dhuha" src="https://placehold.co/400x300/065f46/ffffff?text=Shalat+Dhuha"
               onerror="this.src='https://placehold.co/400x300/065f46/ffffff?text=Shalat+Dhuha'"
               alt="Shalat Dhuha" class="w-full h-full object-cover">
             <div data-caption="kegiatan_dhuha" class="absolute bottom-0 inset-x-0 bg-emerald-950/85 py-1.5 px-2 text-xs text-white font-bold text-center">Shalat Dhuha</div>
           </div>
           <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 h-36 sm:h-40">
-            <img data-foto="kegiatan_makan" src="https://i.ibb.co.com/TDPN2wzd/IMG-20230125-124728.jpg"
+            <img data-foto="kegiatan_makan" src="https://placehold.co/400x300/065f46/ffffff?text=Makan+Siang"
               onerror="this.src='https://placehold.co/400x300/065f46/ffffff?text=Makan+Siang'"
               alt="Makan Siang Bersama" class="w-full h-full object-cover">
             <div data-caption="kegiatan_makan" class="absolute bottom-0 inset-x-0 bg-emerald-950/85 py-1.5 px-2 text-xs text-white font-bold text-center">Makan Siang Bersama</div>
           </div>
           <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 h-36 sm:h-40">
-            <img data-foto="kegiatan_ujian" src="https://i.ibb.co.com/Dgkm1P5S/Ujian-Tahfizh-Kelas-VI-08-57-42.jpg"
+            <img data-foto="kegiatan_ujian" src="https://placehold.co/400x300/065f46/ffffff?text=Ujian+Hafalan"
               onerror="this.src='https://placehold.co/400x300/065f46/ffffff?text=Ujian+Hafalan'"
               alt="Ujian Hafalan Quran" class="w-full h-full object-cover">
             <div data-caption="kegiatan_ujian" class="absolute bottom-0 inset-x-0 bg-emerald-950/85 py-1.5 px-2 text-xs text-white font-bold text-center">Ujian Hafalan Quran</div>
@@ -732,16 +739,16 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
         <div class="grid grid-cols-2 gap-3">
-          <img data-foto="guru_1" src="https://i.ibb.co.com/cKptcVrg/Whats-App-Image-2026-03-27-at-00-09-46-2.jpg"
+          <img data-foto="guru_1" src="https://placehold.co/400x500/065f46/ffffff?text=Dewan+Guru+1"
             onerror="this.src='https://placehold.co/400x500/065f46/ffffff?text=Dewan+Guru+1'"
             alt="Dewan Guru 1" class="rounded-2xl shadow border border-slate-200 w-full h-56 object-cover">
-          <img data-foto="guru_2" src="https://i.ibb.co.com/vCGF0h8y/Whats-App-Image-2026-03-27-at-00-09-46-3.jpg"
+          <img data-foto="guru_2" src="https://placehold.co/400x500/065f46/ffffff?text=Dewan+Guru+2"
             onerror="this.src='https://placehold.co/400x500/065f46/ffffff?text=Dewan+Guru+2'"
             alt="Dewan Guru 2" class="rounded-2xl shadow border border-slate-200 w-full h-56 object-cover">
         </div>
         <div class="bg-amber-50 border border-amber-200 p-5 rounded-3xl text-center">
           <h3 class="font-extrabold text-emerald-950 text-base sm:text-lg mb-3">Praktek Imam Shalat</h3>
-          <img data-foto="imam_shalat" src="https://i.ibb.co.com/vvRsW78Z/image.png"
+          <img data-foto="imam_shalat" src="https://placehold.co/400x300/065f46/facc15?text=Imam+Shalat"
             onerror="this.src='https://placehold.co/400x300/065f46/facc15?text=Imam+Shalat'"
             alt="Praktek Imam Shalat" class="rounded-2xl shadow w-full max-w-xs mx-auto h-auto mb-3 border-2 border-white">
           <p class="text-xs sm:text-sm font-bold text-emerald-800">"Melatih Kepemimpinan Melalui Shalat Dhuha"</p>
@@ -774,16 +781,16 @@
         </div>
 
         <div class="grid grid-cols-2 gap-3">
-          <img data-foto="prestasi_1" src="https://i.ibb.co.com/TD7SF1rP/Whats-App-Image-2026-03-27-at-00-09-46-1.jpg"
+          <img data-foto="prestasi_1" src="https://placehold.co/400x300/064e3b/facc15?text=Prestasi+1"
             onerror="this.src='https://placehold.co/400x300/064e3b/facc15?text=Prestasi+1'"
             alt="Prestasi 1" class="rounded-2xl h-32 sm:h-36 object-cover w-full shadow">
-          <img data-foto="prestasi_2" src="https://i.ibb.co.com/BH4cGLhF/Whats-App-Image-2026-03-27-at-00-09-46.jpg"
+          <img data-foto="prestasi_2" src="https://placehold.co/400x300/064e3b/facc15?text=Prestasi+2"
             onerror="this.src='https://placehold.co/400x300/064e3b/facc15?text=Prestasi+2'"
             alt="Prestasi 2" class="rounded-2xl h-32 sm:h-36 object-cover w-full shadow">
-          <img data-foto="prestasi_3" src="https://i.ibb.co.com/nN8bk2p6/Whats-App-Image-2026-03-27-at-00-09-45-1.jpg"
+          <img data-foto="prestasi_3" src="https://placehold.co/400x300/064e3b/facc15?text=Prestasi+3"
             onerror="this.src='https://placehold.co/400x300/064e3b/facc15?text=Prestasi+3'"
             alt="Prestasi 3" class="rounded-2xl h-32 sm:h-36 object-cover w-full shadow">
-          <img data-foto="prestasi_4" src="https://i.ibb.co.com/SwG9XRSS/Whats-App-Image-2026-03-27-at-00-09-45-2.jpg"
+          <img data-foto="prestasi_4" src="https://placehold.co/400x300/064e3b/facc15?text=Prestasi+4"
             onerror="this.src='https://placehold.co/400x300/064e3b/facc15?text=Prestasi+4'"
             alt="Prestasi 4" class="rounded-2xl h-32 sm:h-36 object-cover w-full shadow">
         </div>
@@ -792,7 +799,7 @@
       <!-- Grand Prize Umroh -->
       <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 mt-10 border-t-8 border-amber-400 text-center max-w-2xl mx-auto shadow-xl">
         <h3 class="text-xl sm:text-2xl font-extrabold text-emerald-950 mb-4">Grand Prize Umroh</h3>
-        <img data-foto="grand_prize_umroh" src="https://i.ibb.co.com/fVX1yW6k/Whats-App-Image-2026-03-27-at-00-09-51.jpg"
+        <img data-foto="grand_prize_umroh" src="https://placehold.co/600x400/065f46/facc15?text=Grand+Prize+Umroh"
           onerror="this.src='https://placehold.co/600x400/065f46/facc15?text=Grand+Prize+Umroh'"
           alt="Grand Prize Umroh" class="rounded-2xl shadow-md border-4 border-amber-100 mx-auto max-w-md w-full h-auto mb-4">
         <p class="text-sm text-slate-600 font-semibold">
@@ -813,19 +820,19 @@
         ORANG TUA WAJIB HADIR MENDAMPINGI SAAT SELEKSI
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-        <img data-foto="seleksi_1" src="https://i.ibb.co.com/1Gcx7M6p/Whats-App-Image-2026-03-27-at-00-09-48-2.jpg"
+        <img data-foto="seleksi_1" src="https://placehold.co/300x240/065f46/ffffff?text=Seleksi+1"
           onerror="this.src='https://placehold.co/300x240/065f46/ffffff?text=Seleksi+1'"
           alt="Seleksi 1" class="rounded-2xl h-32 w-full object-cover shadow-sm border border-slate-200">
-        <img data-foto="seleksi_2" src="https://i.ibb.co.com/Y4qnFHZ6/Whats-App-Image-2026-03-27-at-00-09-49-1.jpg"
+        <img data-foto="seleksi_2" src="https://placehold.co/300x240/065f46/ffffff?text=Seleksi+2"
           onerror="this.src='https://placehold.co/300x240/065f46/ffffff?text=Seleksi+2'"
           alt="Seleksi 2" class="rounded-2xl h-32 w-full object-cover shadow-sm border border-slate-200">
-        <img data-foto="seleksi_3" src="https://i.ibb.co.com/zVj4NxjT/Whats-App-Image-2026-03-27-at-00-09-49-2.jpg"
+        <img data-foto="seleksi_3" src="https://placehold.co/300x240/065f46/ffffff?text=Seleksi+3"
           onerror="this.src='https://placehold.co/300x240/065f46/ffffff?text=Seleksi+3'"
           alt="Seleksi 3" class="rounded-2xl h-32 w-full object-cover shadow-sm border border-slate-200">
-        <img data-foto="seleksi_4" src="https://i.ibb.co.com/sJPShpgB/Whats-App-Image-2026-03-27-at-00-09-49.jpg"
+        <img data-foto="seleksi_4" src="https://placehold.co/300x240/065f46/ffffff?text=Seleksi+4"
           onerror="this.src='https://placehold.co/300x240/065f46/ffffff?text=Seleksi+4'"
           alt="Seleksi 4" class="rounded-2xl h-32 w-full object-cover shadow-sm border border-slate-200">
-        <img data-foto="seleksi_5" src="https://i.ibb.co.com/Rk5rhy1Q/Whats-App-Image-2026-03-27-at-00-09-50.jpg"
+        <img data-foto="seleksi_5" src="https://placehold.co/300x240/065f46/ffffff?text=Seleksi+5"
           onerror="this.src='https://placehold.co/300x240/065f46/ffffff?text=Seleksi+5'"
           alt="Seleksi 5" class="rounded-2xl h-32 w-full object-cover shadow-sm border border-slate-200 col-span-2 sm:col-span-1">
       </div>
@@ -843,7 +850,7 @@
           <!-- Form Container -->
           <div id="form-container">
             <div class="text-center mb-8">
-              <img data-foto="logo" src="https://iili.io/fFA80TF.md.png"
+              <img data-foto="logo" src="https://placehold.co/80x80/065f46/facc15?text=ITQU"
                 onerror="this.src='https://placehold.co/80x80/065f46/facc15?text=ITQU'"
                 alt="Logo" class="h-16 mx-auto mb-3">
               <h2 class="text-2xl sm:text-3xl font-extrabold text-emerald-950">Formulir Pendaftaran Santri Baru</h2>
@@ -1057,7 +1064,7 @@
   <!-- ===================================================================== -->
   <footer class="bg-emerald-950 text-white py-12 px-4 border-t-8 border-amber-400 text-center">
     <div class="max-w-4xl mx-auto space-y-3">
-      <img data-foto="logo" src="https://iili.io/fFA80TF.md.png"
+      <img data-foto="logo" src="https://placehold.co/80x80/065f46/facc15?text=ITQU"
         onerror="this.src='https://placehold.co/80x80/065f46/facc15?text=ITQU'"
         alt="Logo" class="h-16 mx-auto bg-white rounded-full p-1.5">
       <h3 class="font-extrabold text-lg sm:text-xl text-amber-300">YAYASAN HUDA WAN NURUL QUR'ANI</h3>
@@ -1121,13 +1128,6 @@
       scrollToId('daftar');
     }
 
-    // Tampilkan Pop-up Brosur otomatis saat halaman dibuka
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        openBrosurPopup();
-      }, 450);
-    });
-
     // Tutup pop-up brosur dengan tombol ESC
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
@@ -1167,11 +1167,36 @@
 
     // =========================================================================
     // 2. MUAT SEMUA FOTO OTOMATIS DARI TAB "Profil_Foto" GOOGLE SHEETS
+    //    (Layar loading awal tetap tampil sampai foto terbaru siap ditampilkan)
     // =========================================================================
+    function preloadImage(url, timeoutMs = 3500) {
+      return new Promise(resolve => {
+        if (!url) return resolve();
+        const img = new Image();
+        const timer = setTimeout(resolve, timeoutMs);
+        img.onload = () => { clearTimeout(timer); resolve(); };
+        img.onerror = () => { clearTimeout(timer); resolve(); };
+        img.src = url;
+      });
+    }
+
+    function hideInitialLoader() {
+      const loader = document.getElementById('initialLoader');
+      if (!loader) return;
+      loader.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => loader.classList.add('hidden'), 300);
+    }
+
     async function loadDynamicPhotos() {
-      if (!SCRIPT_URL || SCRIPT_URL.includes('PASTE_URL')) return;
+      if (!SCRIPT_URL || SCRIPT_URL.includes('PASTE_URL')) return false;
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
       try {
-        const res = await fetch(`${SCRIPT_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        const res = await fetch(`${SCRIPT_URL}?t=${Date.now()}`, {
+          cache: 'no-store',
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
         const data = await res.json();
         if (data.status === 'success' && data.fotos) {
           document.querySelectorAll('img[data-foto]').forEach(img => {
@@ -1186,18 +1211,35 @@
               el.textContent = data.fotos[key].judul;
             }
           });
+          if (data.fotos.logo && data.fotos.logo.url) {
+            const fav = document.getElementById('dynamicFavicon');
+            if (fav) fav.href = data.fotos.logo.url;
+          }
           if (data.fotos.brosur && data.fotos.brosur.url) {
+            const brosurUrl = data.fotos.brosur.url;
             const brosurLink = document.getElementById('brosurLink');
             const popupBrosurLink = document.getElementById('popupBrosurLink');
-            if (brosurLink) brosurLink.href = data.fotos.brosur.url;
-            if (popupBrosurLink) popupBrosurLink.href = data.fotos.brosur.url;
+            if (brosurLink) brosurLink.href = brosurUrl;
+            if (popupBrosurLink) popupBrosurLink.href = brosurUrl;
+            // Pastikan gambar brosur terbaru dari database selesai diunduh sebelum pop-up muncul
+            await preloadImage(brosurUrl, 3500);
           }
+          return true;
         }
       } catch (err) {
-        console.warn('Menggunakan foto cadangan bawaan:', err);
+        clearTimeout(timeoutId);
+        console.warn('Gagal memuat foto dari database:', err);
       }
+      return false;
     }
-    loadDynamicPhotos();
+
+    // Inisialisasi aplikasi: Muat database dulu -> Tutup loading -> Buka Pop-up Brosur terbaru
+    async function initApp() {
+      await loadDynamicPhotos();
+      hideInitialLoader();
+      openBrosurPopup();
+    }
+    initApp();
 
     // =========================================================================
     // 3. COUNTDOWN PENDAFTARAN 2027/2028
