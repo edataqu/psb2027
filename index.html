@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PSB 2027/2028 | Yayasan Huda Wan Nurul Qur'ani Seruway</title>
   <meta name="description" content="Pendaftaran Santri Baru (PSB) Tahun Ajaran 2027/2028 Yayasan Huda Wan Nurul Qur'ani Seruway — TKITQU, SDITQU, SMPITQu, dan SMA Mantap IT Qu Seruway. Tersedia Beasiswa Yatim & Dhuafa.">
+
   <!-- ===================================================================== -->
   <!-- META TAG PREVIEW WHATSAPP (GAMBAR BROSUR MUNCUL DI ATAS LINK WA)      -->
   <!-- Pastikan file "brosur.jpg" (< 300 KB, format JPG) ada di repo psb2027 -->
@@ -530,43 +531,10 @@
         </button>
       </div>
 
-      <!-- 6. Kontak Panitia (Rapi untuk Mobile) -->
+      <!-- 6. NARAHUBUNG (daftar dibaca dari blok DAFTAR_NARAHUBUNG di skrip)   -->
       <div class="max-w-3xl mx-auto">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-2.5">Hubungi Panitia Pendaftaran (WhatsApp)</p>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left">
-          <div class="bg-white text-slate-800 p-3 rounded-2xl shadow flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <p class="font-extrabold text-sm text-emerald-950 truncate">Abi Amal Khairi</p>
-              <p class="text-xs text-slate-500 font-semibold">0852-6024-9230</p>
-            </div>
-            <div class="flex gap-1.5 shrink-0">
-              <a href="https://wa.me/6285260249230" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white p-2.5 rounded-xl transition" title="Chat WA"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
-              <button type="button" onclick="copyToClipboard('085260249230')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 p-2.5 rounded-xl transition" title="Salin Nomor"><i data-lucide="copy" class="w-4 h-4"></i></button>
-            </div>
-          </div>
-
-          <div class="bg-white text-slate-800 p-3 rounded-2xl shadow flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <p class="font-extrabold text-sm text-emerald-950 truncate">Umi Nurul Ikfaini</p>
-              <p class="text-xs text-slate-500 font-semibold">0852-7596-7321</p>
-            </div>
-            <div class="flex gap-1.5 shrink-0">
-              <a href="https://wa.me/6285275967321" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white p-2.5 rounded-xl transition" title="Chat WA"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
-              <button type="button" onclick="copyToClipboard('085275967321')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 p-2.5 rounded-xl transition" title="Salin Nomor"><i data-lucide="copy" class="w-4 h-4"></i></button>
-            </div>
-          </div>
-
-          <div class="bg-white text-slate-800 p-3 rounded-2xl shadow flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <p class="font-extrabold text-sm text-emerald-950 truncate">Umi Nasywa Haura</p>
-              <p class="text-xs text-slate-500 font-semibold">0822-7345-8807</p>
-            </div>
-            <div class="flex gap-1.5 shrink-0">
-              <a href="https://wa.me/6282273458807" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white p-2.5 rounded-xl transition" title="Chat WA"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
-              <button type="button" onclick="copyToClipboard('082273458807')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 p-2.5 rounded-xl transition" title="Salin Nomor"><i data-lucide="copy" class="w-4 h-4"></i></button>
-            </div>
-          </div>
-        </div>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-2.5">Narahubung Pendaftaran (WhatsApp)</p>
+        <div id="narahubungList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-left"></div>
       </div>
     </div>
   </section>
@@ -1286,6 +1254,110 @@
 
     // URL Web App Google Apps Script Anda
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyxxdQoYytJnejZjP_qxQ35jfipRwZo-_LMMUxJrvb9zAQRL8yTlyFaRYb3VivTsQel/exec';
+
+    // =========================================================================
+    // NARAHUBUNG — GANTI, TAMBAH, atau HAPUS DI SINI SAJA
+    // -------------------------------------------------------------------------
+    // ATURAN: satu baris = satu narahubung.
+    //         tulis:  Nama | Keterangan | Nomor HP
+    //
+    //   Nama       = nama yang tampil di kartu
+    //   Keterangan = tulisan kecil di atas nama, cukup singkat,
+    //                contoh: PIC SD, PIC SMP, PIC SMA, Semua Jenjang
+    //                boleh dikosongkan (tulis | | )
+    //   Nomor      = nomor HP, 08xxx atau 628xxx, tanda "-" dan spasi boleh
+    //
+    // TAMBAH baru : ketik baris baru di bawah, format sama.
+    // HAPUS       : hapus barisnya.
+    // NONAKTIFKAN : tambah tanda # di depan baris (baris itu dilewati).
+    // Jumlah bebas: 1 baris atau 10 baris, sama-sama rapi di HP maupun laptop.
+    //
+    // CONTOH baris baru:  Umi Sari | PIC SMA | 0812-3456-7890
+    // =========================================================================
+    const DAFTAR_NARAHUBUNG = `
+      Abi Amal Khairi   | Narahubung SDITQu | 0852-6024-9230
+      Umi Nurul Ikfaini | Narahubung SDITQu | 0852-7596-7321
+      Abi Aswar Habibi | Narahubung SMPITQu | 0857-6114-3903
+      Abi Ardiansyah | Narahubung SMPITQu | 0852-6083-3776
+      Abi Surya Darma  | Narahubung SMAITQu | 0813-7011-3418
+    `;
+
+    // ---- di bawah ini tidak perlu diubah ----
+    function narahubungDigit(nomor) {
+      return String(nomor || '').replace(/\D/g, '');
+    }
+
+    function narahubungTampil(nomor) {
+      let d = narahubungDigit(nomor);
+      if (!d) return '';
+      if (d.indexOf('62') === 0) d = '0' + d.slice(2);
+      return [d.slice(0, 4), d.slice(4, 8), d.slice(8)].filter(Boolean).join('-');
+    }
+
+    function narahubungWa(nomor) {
+      let d = narahubungDigit(nomor);
+      if (!d) return '';
+      if (d.indexOf('62') === 0) return d;
+      if (d.indexOf('0') === 0) return '62' + d.slice(1);
+      return '62' + d;
+    }
+
+    function bacaDaftarNarahubung(teks) {
+      return String(teks || '').split('\n')
+        .map(function (baris) {
+          const bersih = baris.trim();
+          if (!bersih || bersih.indexOf('#') === 0) return null;
+          const bagian = bersih.split('|').map(function (b) { return b.trim(); });
+          const nama = bagian[0] || '';
+          const jenjang = bagian[1] || '';
+          const nomor = bagian[2] || '';
+          if (!nama || !narahubungDigit(nomor)) return null;
+          return { nama: nama, jenjang: jenjang, nomor: nomor };
+        })
+        .filter(function (n) { return !!n; });
+    }
+
+    function renderNarahubung() {
+      const box = document.getElementById('narahubungList');
+      if (!box) return;
+
+      let daftar = [];
+      try {
+        daftar = bacaDaftarNarahubung(DAFTAR_NARAHUBUNG);
+      } catch (err) {
+        daftar = [];
+      }
+
+      if (!daftar.length) {
+        box.innerHTML = '<p class="text-xs text-slate-400 font-semibold">Belum ada narahubung yang diisi.</p>';
+        return;
+      }
+
+      box.innerHTML = daftar.map(function (n) {
+        const wa = narahubungWa(n.nomor);
+        const tampil = narahubungTampil(n.nomor);
+        const salin = tampil.replace(/[^0-9-]/g, '');
+        const label = n.jenjang
+          ? '<p class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-700 truncate">' + escapeHtml(n.jenjang) + '</p>'
+          : '';
+        return '' +
+          '<div class="bg-white text-slate-800 p-3 rounded-2xl shadow flex items-center justify-between gap-2">' +
+            '<div class="min-w-0">' +
+              label +
+              '<p class="font-extrabold text-sm text-emerald-950 truncate">' + escapeHtml(n.nama) + '</p>' +
+              '<p class="text-xs text-slate-500 font-semibold">' + escapeHtml(tampil) + '</p>' +
+            '</div>' +
+            '<div class="flex gap-1.5 shrink-0">' +
+              '<a href="https://wa.me/' + wa + '" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white p-2.5 rounded-xl transition" title="Chat WA"><i data-lucide="message-circle" class="w-4 h-4"></i></a>' +
+              '<button type="button" onclick="copyToClipboard(\'' + salin + '\')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 p-2.5 rounded-xl transition" title="Salin Nomor"><i data-lucide="copy" class="w-4 h-4"></i></button>' +
+            '</div>' +
+          '</div>';
+      }).join('');
+
+      if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons();
+    }
+
+    renderNarahubung();
 
     // =========================================================================
     // 1. UTILITAS TOAST, MODAL, POP-UP BROSUR, MENU & CLIPBOARD
