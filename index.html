@@ -141,192 +141,8 @@
       <div class="w-14 h-14 border-4 border-emerald-700 border-t-amber-400 rounded-full animate-spin mb-5"></div>
       <h2 class="text-amber-300 font-extrabold text-base sm:text-lg tracking-tight">PSB 2027/2028 ITQU</h2>
       <p id="initialLoaderText" class="text-emerald-100 text-xs sm:text-sm font-medium mt-1.5">Memuat database &amp; brosur terbaru...</p>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- TOAST NOTIFIKASI                                                      -->
-  <!-- ===================================================================== -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[150] hidden bg-emerald-950 text-amber-300 px-5 py-3 rounded-full text-sm font-bold shadow-2xl border border-amber-400/40 whitespace-nowrap">
-    Notifikasi
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL PESAN UMUM (PENGGANTI ALERT)                                    -->
-  <!-- ===================================================================== -->
-  <div id="customModal" class="fixed inset-0 z-[145] hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-t-8 border-emerald-700 text-center animate-pop-in">
-      <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
-        <i data-lucide="info" class="w-7 h-7"></i>
-      </div>
-      <h3 id="modalTitle" class="text-lg font-extrabold text-emerald-950 mb-2">Informasi</h3>
-      <p id="modalMessage" class="text-sm text-slate-600 mb-6 leading-relaxed"></p>
-      <div class="flex justify-center">
-        <button type="button" onclick="closeModal()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-amber-300 font-extrabold text-sm transition">
-          Mengerti
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- POP-UP BROSUR OTOMATIS SAAT LINK DIBUKA                               -->
-  <!-- ===================================================================== -->
-  <div id="brosurPopupModal" onclick="if(event.target === this) closeBrosurPopup()" class="fixed inset-0 z-[115] hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3 sm:p-5">
-    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border-2 border-amber-400 animate-pop-in">
-      <!-- Header Pop-up -->
-      <div class="bg-emerald-900 text-white px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span class="bg-amber-400 text-emerald-950 p-1.5 rounded-lg shrink-0">
-            <i data-lucide="megaphone" class="w-4 h-4"></i>
-          </span>
-          <div class="min-w-0">
-            <p class="text-xs sm:text-sm font-extrabold text-amber-300 truncate">BROSUR PENDAFTARAN PSB 2027/2028</p>
-            <p class="text-[11px] text-emerald-100 truncate">TKITQU • SDITQU • SMPITQu • SMA Mantap IT Qu</p>
-          </div>
-        </div>
-        <button type="button" onclick="closeBrosurPopup()" aria-label="Tutup Brosur"
-          class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition shrink-0">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <!-- Isi Gambar Brosur -->
-      <div class="p-3 sm:p-4 bg-slate-100 overflow-y-auto flex-1 flex flex-col items-center justify-center">
-        <a id="popupBrosurLink" href="#" target="_blank" rel="noopener noreferrer" class="block w-full">
-          <img id="popupBrosurImg" data-foto="brosur_1" src="https://placehold.co/800x1000/065f46/facc15?text=Memuat+Brosur+PSB+2027/2028"
-            onerror="this.src='https://placehold.co/800x1000/065f46/facc15?text=Brosur+PSB+2027/2028'"
-            alt="Brosur Pendaftaran PSB 2027/2028"
-            class="w-full max-h-[58vh] object-contain rounded-2xl shadow-md bg-white mx-auto">
-        </a>
-        <p class="text-[11px] text-slate-500 font-semibold mt-2 text-center">
-          Ketuk gambar brosur untuk memperbesar ukuran penuh
-        </p>
-      </div>
-
-      <!-- Tombol Aksi Pop-up -->
-      <div class="p-3.5 sm:p-4 bg-white border-t border-slate-200 flex flex-col sm:flex-row gap-2.5 shrink-0">
-        <button type="button" onclick="goToFormFromPopup()"
-          class="flex-1 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold py-3 px-4 rounded-xl shadow flex items-center justify-center gap-2 text-sm transition active:scale-95">
-          <i data-lucide="file-edit" class="w-4 h-4"></i>
-          Daftar Sekarang
-        </button>
-        <button type="button" onclick="closeBrosurPopup()"
-          class="sm:w-auto px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
-          Lihat Website
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL PEMBIAYAAN PER JENJANG (SAAT TOMBOL TK/SD/SMP/SMA DIKLIK)       -->
-  <!-- ===================================================================== -->
-  <div id="biayaModal" onclick="if(event.target === this) closeBiayaModal()" class="fixed inset-0 z-[118] hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3 sm:p-5">
-    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border-2 border-amber-400 animate-pop-in">
-      <!-- Header Modal Pembiayaan -->
-      <div class="bg-emerald-900 text-white px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span class="bg-amber-400 text-emerald-950 p-1.5 rounded-lg shrink-0">
-            <i data-lucide="wallet" class="w-4 h-4"></i>
-          </span>
-          <div class="min-w-0">
-            <p id="biayaModalTitle" class="text-xs sm:text-sm font-extrabold text-amber-300 truncate">Rincian Pembiayaan</p>
-            <p class="text-[11px] text-emerald-100 truncate">PSB 2027/2028 • Yayasan Huda Wan Nurul Qur'ani</p>
-          </div>
-        </div>
-        <button type="button" onclick="closeBiayaModal()" aria-label="Tutup Pembiayaan"
-          class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition shrink-0">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <!-- Tab Pilih Jenjang di dalam Modal -->
-      <div class="bg-emerald-950/5 px-3 py-2.5 border-b border-slate-200 grid grid-cols-4 gap-1.5 shrink-0">
-        <button type="button" onclick="switchBiayaModalTab('TK')" data-biaya-modal-tab="TK" class="py-2 px-2 rounded-xl text-xs font-extrabold transition">TKITQU</button>
-        <button type="button" onclick="switchBiayaModalTab('SD')" data-biaya-modal-tab="SD" class="py-2 px-2 rounded-xl text-xs font-extrabold transition">SDITQU</button>
-        <button type="button" onclick="switchBiayaModalTab('SMP')" data-biaya-modal-tab="SMP" class="py-2 px-2 rounded-xl text-xs font-extrabold transition">SMPITQu</button>
-        <button type="button" onclick="switchBiayaModalTab('SMA')" data-biaya-modal-tab="SMA" class="py-2 px-2 rounded-xl text-xs font-extrabold transition">SMA ITQu</button>
-      </div>
-
-      <!-- Isi Gambar Pembiayaan -->
-      <div class="p-4 bg-slate-100 overflow-y-auto flex-1 flex flex-col items-center justify-center">
-        <div id="biayaModalImageWrap" class="w-full hidden">
-          <a id="biayaModalImgLink" href="#" target="_blank" rel="noopener noreferrer" class="block">
-            <img id="biayaModalImg" src="" alt="Rincian Pembiayaan" class="w-full max-h-[55vh] object-contain rounded-2xl shadow-md bg-white mx-auto">
-          </a>
-          <p class="text-[11px] text-slate-500 font-semibold mt-2 text-center">Ketuk gambar untuk memperbesar rincian biaya</p>
-        </div>
-        <div id="biayaModalEmpty" class="hidden py-10 px-4 text-center bg-white rounded-2xl border border-dashed border-slate-300 w-full">
-          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 mx-auto mb-3 flex items-center justify-center">
-            <i data-lucide="image-off" class="w-6 h-6"></i>
-          </div>
-          <p class="font-extrabold text-slate-800 text-sm">Gambar Pembiayaan Belum Diunggah</p>
-          <p class="text-xs text-slate-500 mt-1 max-w-xs mx-auto">Rincian biaya jenjang ini sedang disiapkan panitia. Silakan hubungi panitia via WhatsApp atau cek berkala.</p>
-        </div>
-      </div>
-
-      <!-- Footer Tombol Aksi Modal Pembiayaan -->
-      <div class="p-3.5 bg-white border-t border-slate-200 flex flex-col sm:flex-row gap-2 shrink-0">
-        <button type="button" onclick="daftarDariBiayaModal()"
-          class="flex-1 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold py-3 px-4 rounded-xl shadow flex items-center justify-center gap-2 text-sm transition active:scale-95">
-          <i data-lucide="file-edit" class="w-4 h-4"></i>
-          Daftar Jenjang Ini
-        </button>
-        <button type="button" onclick="closeBiayaModal()"
-          class="sm:w-auto px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
-          Tutup
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- POP-UP SUKSES PENDAFTARAN + TOMBOL GABUNG GRUP WHATSAPP               -->
-  <!-- ===================================================================== -->
-  <div id="successPopupModal" class="fixed inset-0 z-[120] hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-t-8 border-emerald-600 text-center animate-pop-in">
-      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shadow-inner">
-        <i data-lucide="check-circle-2" class="w-10 h-10"></i>
-      </div>
-      <h3 class="text-xl sm:text-2xl font-extrabold text-emerald-950 mb-1">Alhamdulillah, Berhasil!</h3>
-      <p class="text-xs sm:text-sm text-slate-600 mb-5">Data pendaftaran santri baru telah tersimpan.</p>
-
-      <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-left space-y-2 text-sm mb-5">
-        <div class="flex justify-between gap-2">
-          <span class="text-slate-500">Nama Santri:</span>
-          <strong id="popup-nama" class="text-emerald-950 uppercase text-right"></strong>
-        </div>
-        <div class="flex justify-between gap-2">
-          <span class="text-slate-500">Jenis Kelamin:</span>
-          <strong id="popup-jk" class="text-slate-800 text-right"></strong>
-        </div>
-        <div class="flex justify-between gap-2">
-          <span class="text-slate-500">Jenjang Dipilih:</span>
-          <strong id="popup-jenjang" class="text-emerald-800 text-right"></strong>
-        </div>
-        <div class="flex justify-between gap-2">
-          <span class="text-slate-500">Jalur:</span>
-          <strong id="popup-jalur" class="text-slate-800 text-right"></strong>
-        </div>
-      </div>
-
-      <p class="text-xs sm:text-sm font-bold text-red-600 mb-4">
-        Langkah Terakhir: Klik tombol di bawah untuk bergabung ke Grup WhatsApp resmi PSB 2027/2028.
-      </p>
-
-      <a id="popupWaBtn"
-         href="https://chat.whatsapp.com/HKU311vsyn5H53YlD1iDcg?s=cl&p=a&iam=2"
-         target="_blank"
-         rel="noopener noreferrer"
-         onclick="handleWaJoinClick()"
-         class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-4 px-5 rounded-2xl shadow-lg flex items-center justify-center gap-2.5 text-base transition active:scale-95">
-        <i data-lucide="message-circle" class="w-5 h-5"></i>
-        GABUNG GRUP WHATSAPP
-      </a>
-
-      <button type="button" onclick="closeSuccessPopup()" class="mt-3 text-xs font-semibold text-slate-400 hover:text-slate-600 underline">
-        Tutup Pop-up
+      <button type="button" id="skipLoaderBtn" onclick="hideInitialLoader(); openBrosurPopup();" class="hidden mt-4 px-4 py-2 rounded-xl bg-amber-400 text-emerald-950 text-xs font-extrabold shadow transition active:scale-95">
+        Buka Halaman Sekarang
       </button>
     </div>
   </div>
@@ -1678,15 +1494,69 @@
 
     function hideInitialLoader() {
       const loader = document.getElementById('initialLoader');
-      if (!loader) return;
+      if (!loader || loader.classList.contains('hidden')) return;
       loader.classList.add('opacity-0', 'pointer-events-none');
-      setTimeout(() => loader.classList.add('hidden'), 300);
+      setTimeout(() => loader.classList.add('hidden'), 250);
     }
 
-    async function loadDynamicPhotos() {
+    function applyFotosToPage(rawFotos) {
+      if (!rawFotos || typeof rawFotos !== 'object') return;
+      const normalizedFotos = {};
+      Object.keys(rawFotos).forEach(k => {
+        normalizedFotos[String(k).trim().toLowerCase()] = rawFotos[k];
+      });
+      Object.assign(fotoDatabase, normalizedFotos);
+
+      // 1. Pasang gambar standar berdasarkan data-foto
+      document.querySelectorAll('img[data-foto]').forEach(img => {
+        const key = (img.getAttribute('data-foto') || '').trim().toLowerCase();
+        if (normalizedFotos[key] && normalizedFotos[key].url) {
+          img.src = normalizedFotos[key].url;
+        }
+      });
+
+      // 2. Tampilkan slot foto tambahan (kegiatan_5, kegiatan_6, guru_3, guru_4) jika ada URL-nya
+      document.querySelectorAll('[data-optional-foto]').forEach(wrap => {
+        const key = (wrap.getAttribute('data-optional-foto') || '').trim().toLowerCase();
+        if (normalizedFotos[key] && normalizedFotos[key].url) {
+          wrap.classList.remove('hidden');
+        }
+      });
+
+      // 3. Perbarui caption
+      document.querySelectorAll('[data-caption]').forEach(el => {
+        const key = (el.getAttribute('data-caption') || '').trim().toLowerCase();
+        if (normalizedFotos[key] && normalizedFotos[key].judul) {
+          el.textContent = normalizedFotos[key].judul;
+        }
+      });
+
+      // 4. Favicon logo
+      if (normalizedFotos.logo && normalizedFotos.logo.url) {
+        const fav = document.getElementById('dynamicFavicon');
+        if (fav) fav.href = normalizedFotos.logo.url;
+      }
+
+      // 5. Kumpulkan hingga 10 foto brosur (brosur_1 .. brosur_10, atau fallback brosur lama)
+      brosurSlides = [];
+      for (let i = 1; i <= 10; i++) {
+        const b = normalizedFotos['brosur_' + i];
+        if (b && b.url) {
+          brosurSlides.push({ url: b.url, judul: b.judul || `Brosur PSB 2027/2028 (${i})` });
+        }
+      }
+      if (!brosurSlides.length && normalizedFotos.brosur && normalizedFotos.brosur.url) {
+        brosurSlides.push({ url: normalizedFotos.brosur.url, judul: normalizedFotos.brosur.judul || 'Brosur PSB 2027/2028' });
+      }
+
+      renderBrosurSlider();
+      selectBiayaSectionTab(activeBiayaSecJenjang || 'TK');
+    }
+
+    async function loadDynamicPhotos(timeoutMs = 4500) {
       if (!SCRIPT_URL || SCRIPT_URL.includes('PASTE_URL')) return false;
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 8000);
+      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
       try {
         const res = await fetch(`${SCRIPT_URL}?t=${Date.now()}`, {
           cache: 'no-store',
@@ -1695,72 +1565,56 @@
         clearTimeout(timeoutId);
         const data = await res.json();
         if (data.status === 'success' && data.fotos) {
-          Object.assign(fotoDatabase, data.fotos);
-
-          // 1. Pasang gambar standar berdasarkan data-foto
-          document.querySelectorAll('img[data-foto]').forEach(img => {
-            const key = img.getAttribute('data-foto');
-            if (data.fotos[key] && data.fotos[key].url) {
-              img.src = data.fotos[key].url;
-            }
-          });
-
-          // 2. Tampilkan slot foto tambahan (kegiatan_5, kegiatan_6, guru_3, guru_4) jika ada URL-nya
-          document.querySelectorAll('[data-optional-foto]').forEach(wrap => {
-            const key = wrap.getAttribute('data-optional-foto');
-            if (data.fotos[key] && data.fotos[key].url) {
-              wrap.classList.remove('hidden');
-            }
-          });
-
-          // 3. Perbarui caption
-          document.querySelectorAll('[data-caption]').forEach(el => {
-            const key = el.getAttribute('data-caption');
-            if (data.fotos[key] && data.fotos[key].judul) {
-              el.textContent = data.fotos[key].judul;
-            }
-          });
-
-          // 4. Favicon logo
-          if (data.fotos.logo && data.fotos.logo.url) {
-            const fav = document.getElementById('dynamicFavicon');
-            if (fav) fav.href = data.fotos.logo.url;
-          }
-
-          // 5. Kumpulkan hingga 10 foto brosur (brosur_1 .. brosur_10, atau fallback brosur lama)
-          brosurSlides = [];
-          for (let i = 1; i <= 10; i++) {
-            const b = data.fotos['brosur_' + i];
-            if (b && b.url) {
-              brosurSlides.push({ url: b.url, judul: b.judul || `Brosur PSB 2027/2028 (${i})` });
-            }
-          }
-          if (!brosurSlides.length && data.fotos.brosur && data.fotos.brosur.url) {
-            brosurSlides.push({ url: data.fotos.brosur.url, judul: data.fotos.brosur.judul || 'Brosur PSB 2027/2028' });
-          }
-
-          renderBrosurSlider();
-          selectBiayaSectionTab('TK');
-
-          if (brosurSlides.length && brosurSlides[0].url) {
-            await preloadImage(brosurSlides[0].url, 3500);
-          }
+          try {
+            localStorage.setItem('psb2027_fotos_cache', JSON.stringify(data.fotos));
+          } catch (e) {}
+          applyFotosToPage(data.fotos);
           return true;
         }
       } catch (err) {
         clearTimeout(timeoutId);
-        console.warn('Gagal memuat foto dari database:', err);
+        console.warn('Koneksi database lambat/gagal:', err);
       }
-      renderBrosurSlider();
-      selectBiayaSectionTab('TK');
+      if (!brosurSlides.length) {
+        renderBrosurSlider();
+        selectBiayaSectionTab('TK');
+      }
       return false;
     }
 
-    // Inisialisasi aplikasi: Muat database dulu -> Tutup loading -> Buka Pop-up Brosur terbaru
+    // Inisialisasi aplikasi:
+    // - Jika pernah dibuka sebelumnya, langsung buka instan dari cache sambil update foto terbaru di latar belakang.
+    // - Jika baru pertama kali dibuka, tunggu maksimal 4.5 detik agar tidak pernah macet di layar loading.
     async function initApp() {
-      await loadDynamicPhotos();
-      hideInitialLoader();
-      openBrosurPopup();
+      let hasCache = false;
+      try {
+        const cached = localStorage.getItem('psb2027_fotos_cache');
+        if (cached) {
+          applyFotosToPage(JSON.parse(cached));
+          hasCache = true;
+        }
+      } catch (e) {}
+
+      if (hasCache) {
+        hideInitialLoader();
+        openBrosurPopup();
+        loadDynamicPhotos(8000);
+        return;
+      }
+
+      // Tampilkan tombol lewati jika jaringan HP sangat lambat (> 2.5 detik)
+      const skipTimer = setTimeout(() => {
+        const btn = document.getElementById('skipLoaderBtn');
+        if (btn) btn.classList.remove('hidden');
+      }, 2500);
+
+      try {
+        await loadDynamicPhotos(4500);
+      } finally {
+        clearTimeout(skipTimer);
+        hideInitialLoader();
+        openBrosurPopup();
+      }
     }
     initApp();
 
@@ -2037,12 +1891,33 @@
       });
     }
 
-    function renderAdminSummary() {
-      document.getElementById('stat-total').textContent = adminState.summary.total || 0;
-      document.getElementById('stat-TK').textContent = adminState.summary.TK || 0;
-      document.getElementById('stat-SD').textContent = adminState.summary.SD || 0;
-      document.getElementById('stat-SMP').textContent = adminState.summary.SMP || 0;
-      document.getElementById('stat-SMA').textContent = adminState.summary.SMA || 0;
+    function getFilteredStudents() {
+      let list = adminState.activeJenjang === 'ALL'
+        ? getAllStudentsList()
+        : (adminState.students[adminState.activeJenjang] || []);
+
+      if (adminState.activeAddressFilter) {
+        const target = adminState.activeAddressFilter.toLowerCase();
+        list = list.filter(s => {
+          const val = String(s[adminState.addressGroup] || 'Tidak Diisi').trim().toLowerCase() || 'tidak diisi';
+          return val === target;
+        });
+      }
+
+      const searchEl = document.getElementById('adminSearchInput');
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      if (query) {
+        list = list.filter(s => {
+          const combined = [
+            s.noReg, s.namaSantri, s.jenisKelamin, s.jenjang, s.nik, s.nisn,
+            s.jalurDaftar, s.dusun, s.desa, s.kecamatan, s.kabupaten,
+            s.namaAyah, s.hpAyah, s.namaIbu, s.hpIbu
+          ].join(' ').toLowerCase();
+          return combined.includes(query);
+        });
+      }
+
+      return list;
     }
 
     function selectAdminJenjang(jenjang) {
