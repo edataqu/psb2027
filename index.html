@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PSB 2027/2028 | Yayasan Huda Wan Nurul Qur'ani Seruway</title>
   <meta name="description" content="Pendaftaran Santri Baru (PSB) Tahun Ajaran 2027/2028 Yayasan Huda Wan Nurul Qur'ani Seruway — TKITQU, SDITQU, SMPITQu, dan SMA Mantap IT Qu Seruway. Tersedia Beasiswa Yatim & Dhuafa.">
-
   <!-- ===================================================================== -->
   <!-- META TAG PREVIEW WHATSAPP (GAMBAR BROSUR MUNCUL DI ATAS LINK WA)      -->
   <!-- Pastikan file "brosur.jpg" (< 300 KB, format JPG) ada di repo psb2027 -->
@@ -1035,12 +1034,11 @@
                   </select>
                 </div>
 
-                <!-- Asal Sekolah (otomatis muncul untuk SD, SMP, SMA) -->
-                <div id="asalSekolahWrap" class="hidden">
-                  <label class="form-label" for="asalSekolah"><span id="asalSekolahLabel">Nama Sekolah Asal</span> <span class="text-red-600">*</span></label>
-                  <input type="text" id="asalSekolah" name="asalSekolah" list="daftarSekolah" autocomplete="off" class="form-input" placeholder="Ketik nama sekolah, pilih dari daftar atau tulis manual">
-                  <datalist id="daftarSekolah"></datalist>
-                  <p class="text-xs text-slate-500 mt-1">Ketik untuk melihat saran sekolah Aceh Tamiang &amp; Langkat muncul saat mengetik. Jika tidak ada, tulis manual.</p>
+                <!-- 8. Asal Sekolah (diisi manual) -->
+                <div id="asalSekolahWrap">
+                  <label class="form-label" for="asalSekolah">8. Nama Sekolah Asal</label>
+                  <input type="text" id="asalSekolah" name="asalSekolah" autocomplete="off" maxlength="120" class="form-input" placeholder="Contoh: SD Negeri Seruway (isi &quot;-&quot; jika belum sekolah)">
+                  <p class="text-xs text-slate-500 mt-1">Tulis nama sekolah asal calon santri. Untuk pendaftar TK boleh dikosongkan.</p>
                 </div>
               </div>
 
@@ -1835,25 +1833,8 @@
       return !!(j && ASAL_MAP[j.value]);
     }
     function updateAsalSekolahField() {
-      const j = document.getElementById('jenjang');
-      const wrap = document.getElementById('asalSekolahWrap');
       const input = document.getElementById('asalSekolah');
-      if (!j || !wrap || !input) return;
-      const cfg = ASAL_MAP[j.value];
-      if (!cfg) {
-        wrap.classList.add('hidden');
-        input.required = false;
-        input.value = '';
-        return;
-      }
-      wrap.classList.remove('hidden');
-      input.required = true;
-      document.getElementById('asalSekolahLabel').textContent = cfg.label;
-      if (currentAsalLevel !== cfg.level) {
-        currentAsalLevel = cfg.level;
-        document.getElementById('daftarSekolah').innerHTML =
-          buildSekolahList(cfg.level).map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
-      }
+      if (input) input.required = isAsalSekolahNeeded();
     }
     function validateAsalSekolah() {
       const input = document.getElementById('asalSekolah');
@@ -2028,7 +2009,7 @@
       if (!validateAsalSekolah()) return;
 
       const formData = new FormData(form);
-      if (!isAsalSekolahNeeded()) formData.set('asalSekolah', '-');
+      if (!String(formData.get('asalSekolah') || '').trim()) formData.set('asalSekolah', '-');
       const params = new URLSearchParams(formData);
       const submitBtn = document.getElementById('submitBtn');
       if (submitBtn) submitBtn.disabled = true;
